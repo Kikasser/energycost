@@ -1,5 +1,5 @@
 'use strict';
-/* Shared Google Tag Manager: load only on the production domain after affirmative analytics consent. */
+/* Shared Google Tag Manager via first-party gateway: load only after affirmative analytics consent. */
 (function () {
   if (location.hostname !== 'energycost.pages.dev' || !window.gtag || !window.dataLayer ||
       !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
@@ -15,7 +15,14 @@
     window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
     var tag = document.createElement('script');
     tag.id = 'google-tag-manager'; tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K2ZHS7DB';
+    // First-party Google Tag Gateway. Fall back once if the script cannot load.
+    tag.src = '/qjwk/';
+    tag.onerror = function () {
+      tag.onerror = null;
+      var currentConsent = fc.getGoogleConsentModeValues && fc.getGoogleConsentModeValues();
+      if (!currentConsent || currentConsent.analyticsStoragePurposeConsentStatus !== statuses.CONSENT_MODE_PURPOSE_STATUS_GRANTED) return;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K2ZHS7DB';
+    };
     document.head.appendChild(tag);
   }});
 })();
