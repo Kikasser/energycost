@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://energycost.pages.dev/sitemap.xml
