@@ -1,0 +1,3 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const path=require('node:path');const context={module:{exports:{}},console};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../site/battery-lifetime-cost.js'),'utf8'),context);const {calculate}=context.module.exports;
+let v={cost:100,energy:1,cycles:100,eff:100,buy:0.1,avoid:0.3,deg:0,years:5,maint:0};let r=calculate(v);assert.ok(Math.abs(r[0]-20)<1e-9);assert.equal(r[1],500);assert.ok(Math.abs(r[3])<1e-9);assert.equal(calculate({...v,energy:0})[4],null);assert.equal(calculate({...v,eff:0}),null);
+console.log("battery-lifetime-cost regression passed");
