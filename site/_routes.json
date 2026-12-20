@@ -2,7 +2,8 @@
   "version": 1,
   "include": [
     "/qjwk",
-    "/qjwk/*"
+    "/qjwk/*",
+    "/amp/*"
   ],
   "exclude": []
 }
